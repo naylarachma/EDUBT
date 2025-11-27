@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Keterampilan Prosedural</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="skill-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <!-- Tombol Muat Ulang -->
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <!-- Tombol Halaman Utama -->
+                <a href="halaman-utama.html" class="nav-link-icon">
+                    <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="skill-main">
+        <div class="skill-container">
+            
+            <!-- JUDUL & IDENTITAS -->
+            <h2 class="skill-title">Daftar Titik Keterampilan Pemasangan dan Manajemen UBT (Skills Checklist)</h2>
+            
+            <div class="identity-form">
+                <input type="text" class="input-line" placeholder="Nama Peserta:">
+                <input type="text" class="input-line" placeholder="Nama Fasilitator:">
+                <input type="date" class="input-line" placeholder="Tanggal:">
+            </div>
+
+            <p class="instruction-text">
+                Beri tanda centang pada kolom kotak yang sesuai untuk setiap langkah. Langkah kritis ditandai dengan tanda bintang (*)
+            </p>
+
+            <!-- TABEL CHECKLIST -->
+            <div class="table-responsive">
+                <table class="checklist-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">NO</th>
+                            <th>Langkah Prosedur</th>
+                            <th style="width: 100px;">Dilakukan Dengan Benar</th>
+                            <th style="width: 100px;">Dilakukan dengan Salah</th>
+                            <th style="width: 100px;">Tidak Dilakukan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- BAGIAN A: PERSIAPAN -->
+                        <tr class="section-row">
+                            <td>A</td>
+                            <td colspan="5">PERSIAPAN</td>
+                        </tr>
+                        
+                        <!-- Item 1 -->
+                        <tr>
+                            <td>1</td>
+                            <td>Menyebutkan perlunya <i>informed consent</i> kepada pasien.</td>
+                            <!-- Kotak Centang (Klik untuk pilih) -->
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <!-- Input Keterangan -->
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 2 -->
+                        <tr>
+                            <td>2</td>
+                            <td>Melakukan cuci tangan dan menggunakan sarung tangan steril (*).</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 3 -->
+                        <tr>
+                            <td>3</td>
+                            <td>Memastikan kandung kemih pasien telah dikosongkan.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 4 -->
+                        <tr>
+                            <td>4</td>
+                            <td>Menyiapkan dan memeriksa semua peralatan yang dibutuhkan.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- BAGIAN B: PERAKITAN -->
+                        <tr class="section-row">
+                            <td>B</td>
+                            <td colspan="5">PERAKITAN & PEMASANGAN</td>
+                        </tr>
+
+                        <!-- Item 5 -->
+                        <tr>
+                            <td>5</td>
+                            <td>Merakit Perangkat UBT dengan teknik aseptik (*).</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 6 -->
+                        <tr>
+                            <td>6</td>
+                            <td>Membersihkan bekuan darah dari kavum uteri sebelum insersi.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- BAGIAN C: INFLASI & MANAJEMEN -->
+                        <tr class="section-row">
+                            <td>C</td>
+                            <td colspan="7">INFLASI & MANAJEMEN</td>
+                        </tr>
+
+                        <!-- Item 7 -->
+                        <tr>
+                            <td>7</td>
+                            <td>Mengisi balon secara bertahap (tidak sekaligus) (*).</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 8 -->
+                        <tr>
+                            <td>8</td>
+                            <td>Melakukan evaluasi perdarahan secara simultan saat mengisi balon.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 9 -->
+                        <tr>
+                            <td>9</td>
+                            <td>Menghentikan pengisian pada volume yang tepat (300-500 mL) atau saat perdarahan berhenti.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 10 -->
+                        <tr>
+                            <td>10</td>
+                            <td>Mengklem kateter setelah volume target tercapai.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 11 -->
+                        <tr>
+                            <td>11</td>
+                            <td>Memberikan tarikan lembut dan memfiksasi kateter ke paha pasien.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 12 -->
+                        <tr>
+                            <td>12</td>
+                            <td>Menyebutkan parameter vital yang harus dipantau setelah pemasangan (*).</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- Item 13 -->
+                        <tr>
+                            <td>13</td>
+                            <td>Menyebutkan tindakan yang harus diambil jika perdarahan berlanjut (menganggap gagal dan siapkan rujukan).</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                        <!-- BAGIAN D: SIKAP PROFESIONAL -->
+                        <tr class="section-row">
+                            <td>C</td>
+                            <td colspan="14">SIKAP PROFESIONAL</td>
+                        </tr>
+
+                        <!-- Item 14 -->
+                        <tr>
+                            <td>14</td>
+                            <td>Menunjukkan ketenangan dan komunikasi yang jelas selama prosedur.</td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td class="check-cell" onclick="toggleCheck(this)"><div class="circle-check"></div></td>
+                            <td><input type="text" class="input-cell" placeholder="Ketik Disini."></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- HASIL PENILAIAN -->
+            <div class="score-section">
+                <h3>Hasil Penilaian :</h3>
+                <ul class="score-list">
+                    <li>
+                        Total Langkah Kritis yang Dilakukan dengan Benar: 
+                        <input type="text" class="input-score-line"> / 6
+                    </li>
+                    <li>
+                        Presentase Langkah Kritis: 
+                        <input type="text" class="input-score-line"> %
+                    </li>
+                    <li>
+                        Status: () Kompeten (>85%) () Perlu Perbaikan (<85%)
+                    </li>
+                </ul>
+            </div>
+
+            <!-- TOMBOL SIMPAN (Visual Saja) -->
+            <div class="save-btn-container">
+                <button class="btn-simpan">SIMPAN</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SCRIPT UNTUK CHECKBOX BULAT -->
+    <script>
+        function toggleCheck(cell) {
+            // 1. Ambil baris (tr) dari cell yang diklik
+            const row = cell.parentElement;
+            
+            // 2. Cari semua lingkaran di baris tersebut
+            const allCircles = row.querySelectorAll('.circle-check');
+            
+            // 3. Reset semua lingkaran di baris ini (jadi kosong)
+            allCircles.forEach(circle => {
+                circle.innerHTML = ''; // Hapus centang
+                circle.classList.remove('checked');
+            });
+
+            // 4. Isi lingkaran yang diklik dengan centang
+            const clickedCircle = cell.querySelector('.circle-check');
+            clickedCircle.innerHTML = '<i class="fa-solid fa-check"></i>';
+            clickedCircle.classList.add('checked');
+        }
+    </script>
+
+</body>
+</html>

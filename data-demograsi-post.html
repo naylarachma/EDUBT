@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Data Responden</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <!-- Tombol Muat Ulang -->
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <!-- Tombol Menu Permainan -->
+                <a href="menu-game.html" class="nav-link-icon">
+                    <i class="fa-solid fa-gamepad"></i> MENU PERMAINAN
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="data-main">
+        
+        <!-- Judul Halaman -->
+        <div class="data-header-text">
+            <h1>Data Demografi dan Latar Belakang Profesional</h1>
+            <p>Mohon lengkapi data berikut dengan akurat. Informasi yang Anda berikan akan dijaga kerahasiaannya dan hanya digunakan untuk tujuan penelitian.</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="data-container">
+            
+            <!-- KOLOM KIRI: DATA DEMOGRASI -->
+            <div class="data-card">
+                <h2 class="card-title-dark">Data Demografi</h2>
+                
+                <!-- Nama -->
+                <div class="form-group">
+                    <label>Nama Responden</label>
+                    <input type="text" class="form-input" placeholder="Ketik Nama Anda">
+                </div>
+
+                <!-- Tanggal -->
+                <div class="form-group">
+                    <label>Tanggal Pengisian</label>
+                    <input type="date" class="form-input">
+                </div>
+
+                <!-- Usia (Counter) -->
+                <div class="form-group">
+                    <label>Usia</label>
+                    <div class="age-counter">
+                        <button type="button" onclick="updateAge(-1)">-</button>
+                        <input type="number" id="ageInput" value="25" readonly>
+                        <button type="button" onclick="updateAge(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Jenis Kelamin (Radio) -->
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="gender" value="Perempuan"> Perempuan
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: LATAR BELAKANG -->
+            <div class="data-card">
+                <h2 class="card-title-dark">Latar Belakang Profesional</h2>
+
+                <!-- Profesi -->
+                <div class="form-group">
+                    <label>Profesi</label>
+                    <input type="text" class="form-input" placeholder="Contoh: Dokter Umum">
+                </div>
+
+                <!-- Lama Bekerja -->
+                <div class="form-group">
+                    <label>Lama Bekerja di Profesi Saat Ini</label>
+                    <input type="text" class="form-input" placeholder="Contoh: 3 Tahun">
+                </div>
+
+                <!-- Pendidikan -->
+                <div class="form-group">
+                    <label>Pendidikan Terakhir</label>
+                    <input type="text" class="form-input" placeholder="Contoh: S1 Kedokteran">
+                </div>
+
+                <!-- Riwayat Pelatihan (Checkbox + Input) -->
+                <div class="form-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="checkTraining">
+                        <label for="checkTraining">Riwayat Pelatihan UBT</label>
+                    </div>
+                    <input type="text" class="form-input mt-2" placeholder="Tahun Pelatihan">
+                </div>
+
+                <!-- Pernah melihat UBT -->
+                <div class="form-group">
+                    <label>Pernahkah Anda melihat/membantu pemasangan UBT</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="seenUBT" value="Ya"> Ya, pernah
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="seenUBT" value="Tidak"> Belum Pernah
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TOMBOL LANJUT (Tengah Bawah) -->
+        <div class="data-action-area">
+            <!-- Tombol Kembali Dihilangkan sesuai request -->
+            <button class="btn-lanjut" onclick="goToNext()">SELANJUTNYA</button>
+        </div>
+
+    </main>
+
+    <!-- SCRIPT SEDERHANA -->
+    <script>
+        // Fungsi Counter Usia
+        function updateAge(change) {
+            const input = document.getElementById('ageInput');
+            let val = parseInt(input.value);
+            val += change;
+            if (val < 17) val = 17; // Batas minimal usia
+            input.value = val;
+        }
+
+        // Fungsi Lanjut ke Kuis
+        function goToNext() {
+    // 1. Cek apakah ada mode di URL sebelumnya (misal: data-responden.html?mode=posttest)
+    const urlParams = new URLSearchParams(window.location.search);
+    let mode = urlParams.get('mode');
+
+    // 2. Jika tidak ada mode (misal dibuka manual), kita paksa jadi 'posttest'
+    // agar alurnya benar sesuai permintaan Anda.
+    if (!mode) {
+        mode = 'posttest';
+    }
+
+    // 3. Pindah langsung ke Halaman Kuis dengan membawa mode tersebut
+    window.location.href = `game-kuis.html?mode=${mode}`;
+}
+    </script>
+
+</body>
+</html>

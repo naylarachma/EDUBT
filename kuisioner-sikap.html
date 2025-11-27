@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUBT - Kuisioner Sikap</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="logo-container">
+            <img src="gambar/logo-web.png" alt="Logo EDUBT ITS" class="main-logo">
+        </div>
+        
+        <div class="header-right-group">
+            <div class="game-nav">
+                <a href="#" onclick="window.location.reload(); return false;" class="nav-link-icon">
+                    <i class="fa-solid fa-rotate-right"></i> MUAT ULANG
+                </a>
+                <a href="halaman-utama.html" class="nav-link-icon">
+                    <i class="fa-solid fa-house"></i> HALAMAN UTAMA
+                </a>
+            </div>
+
+            <div class="user-profile-pill">
+                <i class="fa-solid fa-user"></i>
+                <span>TIM GAME UBT</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="survey-main">
+        
+        <div class="survey-wrapper">
+            
+            <!-- Bagian Atas: Teks & Tombol Kirim -->
+            <div class="survey-header-section">
+                <div class="survey-text-info">
+                    <h2>Kuisioner Penilaian Sikap dan Kepercayaan Diri (Domain Afektif)</h2>
+                    <p class="desc">
+                        (Diisi sebelum (Pre-Test) dan sesudah (Post-Test) pelatihan. Beri tanda atau klik pada lingkaran yang menunjukkan angka penilaian sikap dan kepercayaan diri pada kolom yang paling sesuai dengan pendapat Anda).
+                    </p>
+                    <p class="scale">
+                        <strong>Skala:</strong> 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, 5 = Sangat Setuju
+                    </p>
+                </div>
+                
+                <!-- Tombol Kirim di Kanan -->
+                <button class="btn-kirim-teal" onclick="submitSurvey()">KIRIM</button>
+            </div>
+
+            <!-- Tabel Survey (Menggunakan Div Flexbox) -->
+            <div class="survey-table">
+                
+                <!-- Header Tabel (Biru) -->
+                <div class="survey-row header-blue">
+                    <div class="col-statement">PERNYATAAN</div>
+                    <div class="col-opt">1</div>
+                    <div class="col-opt">2</div>
+                    <div class="col-opt">3</div>
+                    <div class="col-opt">4</div>
+                    <div class="col-opt">5</div>
+                </div>
+
+                <!-- Baris 1 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya yakin UBT rakitan adalah intervensi yang aman untuk penanganan PPH di Puskesmas
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 2 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya merasa percaya diri untuk merakit perangkat UBT dari komponen yang tersedia.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 3 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya memahami langkah-langkah kritis dalam prosedur pemasangan UBT.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 4 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya merasa percaya diri untuk melakukan prosedur pemasangan UBT secara mandiri bila diperlukan.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 5 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya tahu parameter apa saja yang harus dipantau secara ketat setelah UBT terpasang.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 6 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya merasa percaya diri dalam mengelola pasien dengan UBT yang terpasang selama menunggu rujukan.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 7 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya tahu kapan harus memutuskan bahwa UBT telah gagal dan rujukan darurat harus segera dilakukan.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 8 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya yakin penggunaan UBT dapat membantu menstabilkan pasien PPH untuk proses rujukan yang lebih aman.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 9 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Saya memahami prosedur pelepasan UBT yang benar dan aman.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+                <!-- Baris 10 -->
+                <div class="survey-row item-gray">
+                    <div class="col-statement">
+                        Secara keseluruhan, saya merasa kompeten untuk menggunakan UBT dalam praktik klinis saya.
+                    </div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                    <div class="col-opt"><div class="circle-btn" onclick="selectCircle(this)"></div></div>
+                </div>
+
+            </div>
+
+            <!-- Input Bawah -->
+            <div class="feedback-footer">
+                <input type="text" class="feedback-pill-input" placeholder="Kolom Umpan Balik dari Fasilitator:">
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Script Interaksi -->
+    <script>
+        function selectCircle(el) {
+            // Cari elemen induk baris (survey-row)
+            const row = el.closest('.survey-row');
+            // Hapus kelas 'active' dari semua lingkaran di baris ini
+            row.querySelectorAll('.circle-btn').forEach(c => c.classList.remove('active'));
+            // Tambahkan kelas 'active' ke lingkaran yang diklik
+            el.classList.add('active');
+        }
+
+        function submitSurvey() {
+    // Ambil mode dari URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const mode = urlParams.get('mode');
+
+    // Pindah ke Halaman Evaluasi Reaksi (Gambar 4)
+    if (mode) {
+        window.location.href = `game-kuis.html?mode=${mode}`;
+    } else {
+        window.location.href = 'game-kuis.html';
+    }
+}
+    </script>
+
+</body>
+</html>
